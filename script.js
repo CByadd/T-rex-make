@@ -66,7 +66,7 @@ function updateScore(delta) {
     scoreImageElem.classList.remove("hidden")
     hasPlayedScoreSound = true
 
-    // Hide the image after 3 seconds
+    // Hide the image after 1.5 seconds
     setTimeout(() => {
       scoreImageElem.classList.add("hidden")
     }, 1500)
