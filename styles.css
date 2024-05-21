@@ -119,10 +119,14 @@ body {
 
  
 }
-
-@media only screen and (max-width: 500px){
+@media only screen and (max-width: 590px){
   .cactus{
-    width: 5dvh;
+    width: 15%;
+  }
+}
+@media only screen and (max-width: 550px){
+  .cactus{
+    width: 50px;
   }
 
   .dino{
