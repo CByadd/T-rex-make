@@ -1,0 +1,133 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+@font-face {
+  font-family: trap;
+  src: url(/imgs/Trap-Regular.otf);
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: trap;
+  color: white;
+  
+}
+
+
+.world {
+  overflow: hidden;
+  width: 70dvw;
+  height: 70dvh;
+  position: relative;
+  background: url(/imgs/sky.png);
+  background-position: center;
+  background-size: cover;
+  border-radius: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+#score-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  height: 200px;
+  /* width: 100px; */
+  border-radius: 20px;
+}
+
+.score {
+  position: absolute;
+  right: 50%;
+  top: 1vmin;
+  font-size: 60px;
+}
+
+.start-screen {
+  position: absolute;
+  font-size: 5vmin;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hide {
+  display: none;
+}
+
+.ground {
+  --left: 0;
+  position: absolute;
+  width: 300%;
+  bottom: 0;
+  left: calc(var(--left) * 1%)
+}
+
+.dino {
+  --bottom: 0;
+  position: absolute;
+  left: 1%;
+  height: 30%;
+  bottom: calc(var(--bottom) * 1%);
+  z-index: 10;
+}
+
+.cactus {
+  position: absolute;
+  left: calc(var(--left) * 1%);
+  height: 30%;
+  bottom: 0;
+  width: 100px;
+}
+
+@media only screen and (max-width: 600px) {
+
+
+  body{
+    font-size: 3dvh;
+  }
+ .world{
+  width: 100%;
+ }
+ .cactus{
+  width: 140px;
+  height: auto;
+ }
+
+ .dino{
+  width: 60px;
+  height: auto;
+ }
+
+ .score{
+  font-size: 3dvh;
+ }
+ .start-screen{
+  font-size: 4dvw;
+  
+ }
+
+ 
+}
+
+@media only screen and (max-width: 500px){
+  .cactus{
+    width: 5dvh;
+  }
+
+  .dino{
+    width: 40px;
+  }
+
+  
+}
