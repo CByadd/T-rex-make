@@ -13,9 +13,6 @@ const scoreSoundElem = document.getElementById("score-sound")
 const scoreImageElem = document.getElementById("score-image")
 
 window.addEventListener("resize", setPixelToWorldScale)
-document.addEventListener("keydown", handleStart, { once: true })
-document.addEventListener("touchstart", handleStart, { once: true })
-document.addEventListener("click", handleStart, { once: true })
 
 let lastTime
 let speedScale
@@ -109,4 +106,40 @@ function setPixelToWorldScale() {
 
   worldElem.style.width = `${WORLD_WIDTH * worldToPixelScale}px`
   worldElem.style.height = `${WORLD_HEIGHT * worldToPixelScale}px`
+}
+
+function preloadAssets() {
+  const images = [
+    "imgs/cc.png",
+    "imgs/j.png",
+    ...Array.from({ length: 20 }, (_, i) => `imgs/hlo/${String(i + 1).padStart(4, '0')}.png`)
+  ]
+
+  const audio = [
+    scoreSoundElem.src
+  ]
+
+  const promises = [
+    ...images.map(src => new Promise(resolve => {
+      const img = new Image()
+      img.src = src
+      img.onload = resolve
+    })),
+    ...audio.map(src => new Promise(resolve => {
+      const audio = new Audio()
+      audio.src = src
+      audio.onloadeddata = resolve
+    }))
+  ]
+
+  return Promise.all(promises)
+}
+
+window.onload = () => {
+  preloadAssets().then(() => {
+    document.addEventListener("keydown", handleStart, { once: true })
+    document.addEventListener("touchstart", handleStart, { once: true })
+    document.addEventListener("click", handleStart, { once: true })
+    setPixelToWorldScale()
+  })
 }
